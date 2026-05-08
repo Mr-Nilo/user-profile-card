@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="page-main">
+
+        <!-- ============================================= -->
+        <!-- PROFILE CARD                                  -->
+        <!-- ============================================= -->
+        <article class="profile-card">
+
+            <!-- LEFT: layered visual panel with avatar -->
+            <div class="profile-card__visual">
+                <span class="profile-card__layer profile-card__layer--yellow"></span>
+                <span class="profile-card__layer profile-card__layer--orange"></span>
+                <div class="profile-card__panel">
+                    <div class="profile-card__avatar">
+                        <img
+                            src="Edwin.png"
+                            alt="Profile photo of Edwin Appolin"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- MIDDLE: text content -->
+            <div class="profile-card__content">
+                <h2 class="profile-card__name">EDWIN APPOLIN</h2>
+                <p class="profile-card__tagline">
+                    Designer passionate about creating clean, creative,
+                    and user-friendly visual experiences.
+                </p>
+
+                <dl class="profile-card__details">
+                    <dt>Contact</dt>
+                    <dd><a href="mailto:edwinappolin@gmail.com">edwinappolin@gmail.com</a></dd>
+
+                    <dt>Location</dt>
+                    <dd>Chennai</dd>
+
+                    <dt>Profession</dt>
+                    <dd>Designer</dd>
+                </dl>
+            </div>
+
+            <!-- RIGHT: social icons column -->
+            <nav class="profile-card__social" aria-label="Social links">
+                <a
+                    href="https://www.instagram.com/edwinappolin?igsh=MWFjMmhucjM4aDV6bQ%3D%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="profile-card__social-link"
+                    aria-label="Instagram"
+                >
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2 0 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.4 1 .4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 5.9.1 5 .3 4.3.6 3.5.9 2.8 1.3 2.1 2c-.7.7-1.1 1.4-1.4 2.2C.3 5 .1 5.8.1 7.1.1 8.3 0 8.7 0 12s0 3.7.1 4.9c0 1.2.3 2.1.6 2.8.3.8.7 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.7.3 1.6.5 2.8.6 1.3.1 1.7.1 4.9.1s3.7 0 4.9-.1c1.2 0 2.1-.3 2.8-.6.8-.3 1.5-.7 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.7.5-1.6.6-2.8.1-1.3.1-1.7.1-4.9s0-3.7-.1-4.9c0-1.2-.3-2.1-.6-2.8-.3-.8-.7-1.5-1.4-2.2C21.2 1.3 20.5.9 19.7.6c-.7-.3-1.6-.5-2.8-.6C15.7 0 15.3 0 12 0zm0 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm6.4-11.8c-.8 0-1.4.6-1.4 1.4 0 .8.6 1.4 1.4 1.4.8 0 1.4-.6 1.4-1.4 0-.8-.6-1.4-1.4-1.4z"/></svg>
+                </a>
+                <a
+                    href="https://x.com/edwin_appolin?s=21"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="profile-card__social-link"
+                    aria-label="X (Twitter)"
+                >
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+                </a>
+                <a
+                    href="https://www.threads.com/@edwinappolin?igshid=NTc4MTIwNjQ2YQ=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="profile-card__social-link"
+                    aria-label="Threads"
+                >
+                    <svg viewBox="0 0 192 192" fill="currentColor"><path d="M141.537 88.988a66.667 66.667 0 0 0-2.518-1.143c-1.482-27.307-16.403-42.94-41.457-43.1h-.34c-14.986 0-27.449 6.396-35.12 18.036l13.779 9.452c5.73-8.695 14.724-10.548 21.348-10.548h.229c8.249.053 14.474 2.452 18.503 7.129 2.932 3.405 4.893 8.111 5.864 14.05-7.314-1.243-15.224-1.626-23.68-1.14-23.82 1.371-39.134 15.264-38.105 34.568.522 9.792 5.4 18.216 13.735 23.719 7.047 4.652 16.124 6.927 25.557 6.412 12.458-.683 22.231-5.436 29.049-14.127 5.178-6.6 8.453-15.153 9.899-25.93 5.937 3.583 10.337 8.298 12.767 13.966 4.132 9.635 4.373 25.468-8.546 38.376-11.319 11.308-24.925 16.2-45.488 16.351-22.808-.169-40.06-7.484-51.275-21.742C25.151 139.65 19.99 124.382 19.81 105.51v-.011c.18-18.872 5.341-34.14 15.329-46.77 11.215-14.258 28.467-21.573 51.275-21.742 22.97.169 40.518 7.515 52.183 21.834 5.722 7.026 10.034 15.86 12.872 26.155l16.794-4.483c-3.434-12.677-8.851-23.797-16.124-32.728C137.794 30.182 116.964 21.044 86.483 20.43c-30.476.61-51.067 9.769-65.674 27.973C7.829 64.901 1.0 87.083.84 105.512v.04c.16 18.428 6.989 40.61 19.969 57.108C35.416 180.864 56.007 190.022 86.483 190.633c27.085-.183 46.18-7.297 61.917-23.052 20.574-20.598 19.972-46.426 13.207-62.339-4.851-11.397-13.886-20.642-26.07-26.254zm-43.395 41.147c-3.262 0-6.094-1.142-8.084-3.405-2.218-2.512-3.262-5.967-2.926-9.736.348-3.788 1.728-7.169 4.145-10.121 2.408-2.952 5.785-5.094 10.117-6.426 4.318-1.337 8.998-1.566 13.94-.696a64.62 64.62 0 0 1 4.913.892l.06.011-.012.061c-.62 4.55-1.969 8.39-4.014 11.422-2.085 3.094-5.057 5.487-8.844 7.117-3.768 1.617-8.115 1.881-9.295 1.881z"/></svg>
+                </a>
+            </nav>
+
+        </article>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+/* =========================================================
+   USER PROFILE CARD — CSS BOX MODEL DEMO
+   ---------------------------------------------------------
+   Box Model layers (inside → out): content → padding → border → margin
+   ========================================================= */
+
+
+/* =========================================================
+   0. DESIGN TOKENS — single source of truth
+   ---------------------------------------------------------
+   Centralizing spacing, color, and type ensures consistency
+   (one of the core UI/UX principles).
+   ========================================================= */
+
+:root {
+    /* Type scale (modular, ratio ~1.2) */
+    --fs-xs:   0.8125rem;   /* 13px — labels micro */
+    --fs-sm:   0.875rem;    /* 14px — small body  */
+    --fs-base: 0.9375rem;   /* 15px — body        */
+    --fs-md:   1rem;        /* 16px — body large  */
+    --fs-lg:   1.5rem;      /* 24px — name        */
+
+    /* Spacing scale (4px base unit — keeps a vertical rhythm) */
+    --sp-1:  4px;
+    --sp-2:  8px;
+    --sp-3:  12px;
+    --sp-4:  16px;
+    --sp-5:  24px;
+    --sp-6:  32px;
+    --sp-7:  40px;
+    --sp-8:  48px;
+    --sp-9:  64px;
+
+    /* Color palette */
+    --c-bg:           #f5f1e8;   /* soft cream page background */
+    --c-surface:      #ffffff;   /* card background */
+    --c-text-primary: #0f172a;   /* near-black headings */
+    --c-text-body:    #475569;   /* mid gray for body copy */
+    --c-text-muted:   #64748b;   /* lighter gray for values */
+    --c-accent:       #c83b5e;   /* matches the pink panel */
+
+    /* Radii + shadow */
+    --radius-card:   28px;
+    --radius-panel:  28px;
+    --shadow-card:   0 24px 60px -20px rgba(15, 23, 42, 0.18),
+                     0 2px 6px rgba(15, 23, 42, 0.04);
+    --shadow-hover:  0 32px 80px -20px rgba(15, 23, 42, 0.22),
+                     0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+
+/* =========================================================
+   1. RESET + BASE
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;    /* width/height includes padding + border */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter",
+                 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--c-bg);
+    color: var(--c-text-body);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Center the card on the page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--sp-5);
+}
+
+
+/* =========================================================
+   2. PAGE LAYOUT
+   ========================================================= */
+
+.page-main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   3. PROFILE CARD — OUTER SHELL
+   ========================================================= */
+
+.profile-card {
+    /* fit-content makes the card hug its three columns */
+    width: fit-content;
+    max-width: 100%;
+
+    background-color: var(--c-surface);
+
+    /* PADDING — inner space around the three columns */
+    padding: var(--sp-7) var(--sp-8);
+
+    /* BORDER-RADIUS rounds the corners */
+    border-radius: var(--radius-card);
+
+    /* BOX-SHADOW — soft layered shadow for depth */
+    box-shadow: var(--shadow-card);
+
+    /* Flexbox lays the three sections in a row */
+    display: flex;
+    align-items: center;
+    gap: var(--sp-9);          /* generous gap between visual + content */
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+
+/* =========================================================
+   4. LEFT VISUAL — LAYERED PINK / ORANGE / YELLOW
+   ---------------------------------------------------------
+   Three stacked boxes, each shifted slightly so the
+   colored layers peek out from behind the pink panel.
+   ========================================================= */
+
+.profile-card__visual {
+    position: relative;
+    flex-shrink: 0;
+    width: 200px;
+    height: 260px;
+}
+
+.profile-card__layer {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-panel);
+}
+
+.profile-card__layer--yellow {
+    background: linear-gradient(135deg, #f3d56a, #f0c14b);
+    transform: translateX(28px);
+    z-index: 1;
+}
+
+.profile-card__layer--orange {
+    background: linear-gradient(135deg, #f5a04e, #ee7e3e);
+    transform: translateX(14px);
+    z-index: 2;
+}
+
+.profile-card__panel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e25b7a 0%, #c83b5e 100%);
+    border-radius: var(--radius-panel);
+    z-index: 3;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ----- Avatar circle ----- */
+.profile-card__avatar {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--c-surface);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.profile-card__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =========================================================
+   5. MIDDLE CONTENT — NAME, TAGLINE, DETAILS
+   ========================================================= */
+
+.profile-card__content {
+    padding: var(--sp-2) 0;
+}
+
+/* ----- Name ----- */
+.profile-card__name {
+    font-size: var(--fs-lg);            /* 24px — strongest hierarchy */
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--c-text-primary);
+    line-height: 1.2;
+    margin-bottom: var(--sp-3);         /* tight gap to its supporting text */
+}
+
+/* ----- Tagline ----- */
+.profile-card__tagline {
+    font-size: var(--fs-base);          /* 15px */
+    color: var(--c-text-body);
+    line-height: 1.65;
+    max-width: 38ch;                    /* comfortable readable measure */
+    margin-bottom: var(--sp-7);         /* clear section break to details */
+}
+
+/* ----- Details grid -----
+   Two-column grid: labels (auto) + values (auto).
+   Both columns hug their content for tight, balanced alignment. */
+.profile-card__details {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: var(--sp-7);
+    row-gap: var(--sp-4);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+}
+
+.profile-card__details dt {
+    font-weight: 600;
+    color: var(--c-text-primary);
+    letter-spacing: 0.2px;
+}
+
+.profile-card__details dd {
+    color: var(--c-text-muted);
+}
+
+/* Email — interactive cue */
+.profile-card__details a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-card__details a:hover,
+.profile-card__details a:focus-visible {
+    color: var(--c-accent);
+    border-bottom-color: currentColor;
+}
+
+
+/* =========================================================
+   6. RIGHT SOCIAL ICON COLUMN
+   ========================================================= */
+
+.profile-card__social {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-5);
+}
+
+.profile-card__social-link {
+    padding: var(--sp-2);
+    color: var(--c-text-primary);
+    text-decoration: none;
+    line-height: 0;
+    border-radius: 8px;
+    transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-card__social-link svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    shape-rendering: geometricPrecision;
+}
+
+.profile-card__social-link:hover {
+    color: var(--c-accent);
+    transform: scale(1.12);
+}
+
+/* Accessible keyboard focus */
+.profile-card__social-link:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   7. RESPONSIVE — STACK ON MOBILE
+   ========================================================= */
+
+@media (max-width: 720px) {
+
+    .profile-card {
+        flex-direction: column;
+        padding: var(--sp-6);
+        gap: var(--sp-6);
+    }
+
+    .profile-card__visual {
+        width: 100%;
+        max-width: 280px;
+        height: 240px;
+    }
+
+    .profile-card__layer--yellow { transform: translateY(20px); }
+    .profile-card__layer--orange { transform: translateY(10px); }
+
+    .profile-card__content {
+        text-align: center;
+        padding: 0;
+    }
+
+    .profile-card__tagline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .profile-card__details {
+        justify-content: center;
+    }
+
+    .profile-card__social {
+        flex-direction: row;
+    }
+}
+
+
+/* =========================================================
+   BOX MODEL — KEY TAKEAWAYS
+   ---------------------------------------------------------
+   • PADDING = inner space (between border and content)
+   • MARGIN  = outer space (pushes other boxes away)
+   • BORDER-RADIUS rounds visual corners only, not the box
+   • BOX-SHADOW renders OUTSIDE the box and never affects layout
+   • box-sizing: border-box keeps width predictable
+   ========================================================= */
